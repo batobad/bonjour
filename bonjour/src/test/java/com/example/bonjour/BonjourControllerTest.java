@@ -1,8 +1,14 @@
 package com.example.bonjour;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -15,6 +21,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(BonjourController.class)
 class BonjourControllerTest {
+
+    @TestConfiguration
+    static class HorlogeFixe {
+        @Bean
+        Clock horloge() {
+            return Clock.fixed(Instant.parse("2026-12-26T14:05:00Z"), ZoneId.of("UTC"));
+        }
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -42,5 +56,13 @@ class BonjourControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(model().attribute("prenom", "Marie"))
                 .andExpect(content().string(containsString("<h1>Bonjour Marie</h1>")));
+    }
+
+    @Test
+    void pageAfficheLHeureActuelle() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("heure", "14:05"))
+                .andExpect(content().string(containsString("<p>Il est <span>14:05</span>.</p>")));
     }
 }
