@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A minimal Python project (Python 3.13). The only source file is `main.py`, which defines `hello_world()` and calls it when run as a script (`if __name__ == "__main__"` guard).
 
-There are no dependencies, no build step, no linter configuration and no tests yet. The directory is not a git repository.
+There are no dependencies, no build step, no linter configuration and no tests yet. The directory is a git repository (branch `main`); `target/` is ignored.
 
 ## Commands
 
