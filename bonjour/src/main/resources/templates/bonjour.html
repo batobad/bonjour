@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bonjour</title>
+</head>
+<body>
+    <h1 th:text="${prenom} ? ${message} + ' ' + ${prenom} : ${message}">Bonjour</h1>
+</body>
+</html>

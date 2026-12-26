@@ -1,0 +1,11 @@
+# Maven build output
+target/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+*.iml
+.vscode/
