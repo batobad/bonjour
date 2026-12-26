@@ -6,5 +6,6 @@
 </head>
 <body>
     <h1 th:text="${prenom} ? ${message} + ' ' + ${prenom} : ${message}">Bonjour</h1>
+    <p>Il est <span th:text="${heure}">12:00</span>.</p>
 </body>
 </html>

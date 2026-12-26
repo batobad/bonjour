@@ -14,7 +14,7 @@ There are no dependencies, no build step, no linter configuration and no tests y
 
 ## `bonjour/` — Spring Boot app
 
-Separate Maven project (Spring Boot 4.2.1, Java 25, `spring-boot-starter-webmvc`, Thymeleaf). `BonjourController` (a `@Controller`) puts `message` in the model and renders `src/main/resources/templates/bonjour.html` at `/` (port 8080). An optional `?prenom=` query parameter (blank is ignored, value is stripped) is added to the model and makes the heading "Bonjour <prenom>". Run these from `bonjour/`:
+Separate Maven project (Spring Boot 4.2.1, Java 25, `spring-boot-starter-webmvc`, Thymeleaf). `BonjourController` (a `@Controller`) puts `message` in the model and renders `src/main/resources/templates/bonjour.html` at `/` (port 8080). An optional `?prenom=` query parameter (blank is ignored, value is stripped) is added to the model and makes the heading "Bonjour <prenom>". The page also shows the current time (HH:mm), read from a `Clock` bean defined in `HorlogeConfig`; tests replace it with a fixed clock via a nested `@TestConfiguration`. Run these from `bonjour/`:
 
 - Run: `mvn spring-boot:run`
 - Test: `mvn test`; single test: `mvn test -Dtest=BonjourControllerTest#pageAfficheBonjour`
